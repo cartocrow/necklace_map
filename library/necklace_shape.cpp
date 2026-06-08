@@ -17,6 +17,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "necklace_shape.h"
 
+#include "wrap.h"
+
 namespace cartocrow::necklace_map {
 
 /**@class NecklaceShapeVisitor

@@ -19,6 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include <vector>
 
+#include "../wrap.h"
 #include "cycle_node.h"
 
 namespace cartocrow::necklace_map {

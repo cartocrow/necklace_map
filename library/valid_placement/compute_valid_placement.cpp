@@ -19,6 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "../detail/cycle_node.h"
 #include "../necklace_interval.h"
+#include "../wrap.h"
 
 namespace cartocrow::necklace_map {
 namespace detail {

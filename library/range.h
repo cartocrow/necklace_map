@@ -17,8 +17,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
-#include <memory>
-
 #include <cartocrow/core/core.h>
 
 namespace cartocrow::necklace_map {

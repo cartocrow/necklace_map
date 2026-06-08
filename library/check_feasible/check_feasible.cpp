@@ -21,6 +21,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <cmath>
 #include <limits>
 
+#include "../wrap.h"
 #include "check_feasible_exact.h"
 #include "check_feasible_heuristic.h"
 

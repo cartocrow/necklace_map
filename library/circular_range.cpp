@@ -17,6 +17,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "circular_range.h"
 
+#include "wrap.h"
+
 namespace cartocrow::necklace_map {
 
 CircularRange::CircularRange(const Number<Inexact>& from_angle, const Number<Inexact>& to_angle)

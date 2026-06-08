@@ -26,6 +26,7 @@ set(SOURCES
 	painting.cpp
 	parameters.cpp
 	range.cpp
+	wrap.cpp
 )
 set(HEADERS
 	check_feasible/check_feasible_exact.h
@@ -56,6 +57,7 @@ set(HEADERS
 	painting.h
 	parameters.h
 	range.h
+	wrap.h
 )
 
 add_library(necklace_map ${SOURCES})

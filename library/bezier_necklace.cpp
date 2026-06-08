@@ -20,6 +20,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <algorithm>
 #include <cmath>
 
+#include "wrap.h"
+
 namespace cartocrow {
 namespace necklace_map {
 namespace {

@@ -3,6 +3,7 @@ set(TEST_SOURCES
 	circular_range.cpp
 	necklace_map.cpp
 	range.cpp
+	wrap.cpp
 )
 
 add_executable(necklace_map_test necklace_map_test.cpp ${TEST_SOURCES})

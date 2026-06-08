@@ -17,6 +17,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "check_feasible_heuristic.h"
 
+#include "../wrap.h"
+
 namespace cartocrow::necklace_map {
 namespace detail {
 

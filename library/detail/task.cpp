@@ -16,7 +16,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "task.h"
-#include "cartocrow/core/core.h"
+
+#include <cartocrow/core/core.h>
+
+#include "../wrap.h"
 
 #include <algorithm>
 #include <cmath>
