@@ -27,18 +27,18 @@ namespace cartocrow::necklace_map {
 namespace detail {
 class DrawNecklaceShapeVisitor : public NecklaceShapeVisitor {
   public:
-	DrawNecklaceShapeVisitor(renderer::GeometryRenderer& renderer);
+	DrawNecklaceShapeVisitor(GeometryRenderer& renderer);
 	void Visit(CircleNecklace& shape) override;
 	void Visit(BezierNecklace& shape) override;
 
   private:
-	renderer::GeometryRenderer& m_renderer;
+	GeometryRenderer& m_renderer;
 };
 } // namespace detail
 
-/// The \ref renderer::GeometryPainting "GeometryPainting" for a \ref
+/// The \ref GeometryPainting "GeometryPainting" for a \ref
 /// NecklaceMap.
-class Painting : public renderer::GeometryPainting {
+class Painting : public GeometryPainting {
 
   public:
 	/// Options that determine what to draw in the painting.
@@ -59,18 +59,18 @@ class Painting : public renderer::GeometryPainting {
 	Painting(std::shared_ptr<NecklaceMap> necklaceMap, Options options = {});
 
   protected:
-	void paint(renderer::GeometryRenderer& renderer) const override;
+	void paint(GeometryRenderer& renderer) const override;
 
   private:
 	/// Paints the regions.
-	void paintRegions(renderer::GeometryRenderer& renderer) const;
+	void paintRegions(GeometryRenderer& renderer) const;
 	/// Paints the necklaces.
-	void paintNecklaces(renderer::GeometryRenderer& renderer) const;
+	void paintNecklaces(GeometryRenderer& renderer) const;
 	/// Paints the connectors.
-	void paintConnectors(renderer::GeometryRenderer& renderer) const;
+	void paintConnectors(GeometryRenderer& renderer) const;
 	/// Paints the beads. If \c shadow is \c true, this paints the bead's
 	/// shadow instead of the bead itself.
-	void paintBeads(renderer::GeometryRenderer& renderer, bool shadow) const;
+	void paintBeads(GeometryRenderer& renderer, bool shadow) const;
 
 	/// The necklace map we are drawing.
 	std::shared_ptr<NecklaceMap> m_necklaceMap;

@@ -28,7 +28,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 namespace cartocrow::necklace_map {
 
 namespace detail {
-DrawNecklaceShapeVisitor::DrawNecklaceShapeVisitor(renderer::GeometryRenderer& renderer)
+DrawNecklaceShapeVisitor::DrawNecklaceShapeVisitor(GeometryRenderer& renderer)
     : m_renderer(renderer) {}
 
 void DrawNecklaceShapeVisitor::Visit(CircleNecklace& shape) {
@@ -46,7 +46,7 @@ Painting::Options::Options() {}
 Painting::Painting(std::shared_ptr<NecklaceMap> necklaceMap, Options options)
     : m_necklaceMap(necklaceMap), m_options(options) {}
 
-void Painting::paint(renderer::GeometryRenderer& renderer) const {
+void Painting::paint(GeometryRenderer& renderer) const {
 	paintRegions(renderer);
 	paintNecklaces(renderer);
 	paintConnectors(renderer);
@@ -54,8 +54,8 @@ void Painting::paint(renderer::GeometryRenderer& renderer) const {
 	paintBeads(renderer, false);
 }
 
-void Painting::paintRegions(renderer::GeometryRenderer& renderer) const {
-	renderer.setMode(renderer::GeometryRenderer::fill | renderer::GeometryRenderer::stroke);
+void Painting::paintRegions(GeometryRenderer& renderer) const {
+	renderer.setMode(GeometryRenderer::fill | GeometryRenderer::stroke);
 	renderer.setStroke(Color{0, 0, 0}, 2);
 	for (const Necklace& necklace : m_necklaceMap->m_necklaces) {
 		for (const std::shared_ptr<Bead>& bead : necklace.beads) {
@@ -72,8 +72,8 @@ void Painting::paintRegions(renderer::GeometryRenderer& renderer) const {
 	}
 }
 
-void Painting::paintNecklaces(renderer::GeometryRenderer& renderer) const {
-	renderer.setMode(renderer::GeometryRenderer::stroke);
+void Painting::paintNecklaces(GeometryRenderer& renderer) const {
+	renderer.setMode(GeometryRenderer::stroke);
 	detail::DrawNecklaceShapeVisitor visitor(renderer);
 	for (const Necklace& necklace : m_necklaceMap->m_necklaces) {
 		if (m_options.m_drawNecklaceCurve) {
@@ -85,14 +85,14 @@ void Painting::paintNecklaces(renderer::GeometryRenderer& renderer) const {
 	}
 }
 
-void Painting::paintConnectors(renderer::GeometryRenderer& renderer) const {
+void Painting::paintConnectors(GeometryRenderer& renderer) const {
 	// TODO
 
 	/*if (!m_options.m_drawConnectors) {
 		return;
 	}
 
-	renderer.setMode(renderer::GeometryRenderer::stroke);
+	renderer.setMode(GeometryRenderer::stroke);
 
 	for (const MapElement::Ptr& element : m_elements) {
 		if (!element->bead || !element->bead->valid) {
@@ -108,13 +108,13 @@ void Painting::paintConnectors(renderer::GeometryRenderer& renderer) const {
 	}*/
 }
 
-void Painting::paintBeads(renderer::GeometryRenderer& renderer, bool shadow) const {
+void Painting::paintBeads(GeometryRenderer& renderer, bool shadow) const {
 	if (shadow) {
-		renderer.setMode(renderer::GeometryRenderer::fill);
+		renderer.setMode(GeometryRenderer::fill);
 		renderer.setFillOpacity(80);
 		renderer.setFill(Color{0, 0, 0});
 	} else {
-		renderer.setMode(renderer::GeometryRenderer::fill | renderer::GeometryRenderer::stroke);
+		renderer.setMode(GeometryRenderer::fill | GeometryRenderer::stroke);
 		renderer.setFillOpacity(static_cast<int>(m_options.m_beadOpacity * 255));
 	}
 	for (const Necklace& necklace : m_necklaceMap->m_necklaces) {

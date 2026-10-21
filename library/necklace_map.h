@@ -89,14 +89,14 @@ namespace cartocrow::necklace_map {
 ///
 /// The necklace map can be viewed or exported by creating a \ref
 /// necklace_map::Painting "Painting" and passing it to the desired \ref
-/// renderer::GeometryRenderer "GeometryRenderer":
+/// GeometryRenderer "GeometryRenderer":
 /// ```
 /// necklace_map::Painting painting(map);
 ///
-/// cartocrow::renderer::GeometryWidget widget(painting);
+/// cartocrow::GeometryWidget widget(painting);
 /// widget.show();
 /// // or
-/// renderer::IpeRenderer renderer(painting);
+/// IpeRenderer renderer(painting);
 /// renderer.save("some_filename.ipe");
 /// ```
 class NecklaceMap {
