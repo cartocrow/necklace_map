@@ -17,7 +17,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "compute_feasible_interval_centroid.h"
 
-#include <cartocrow/core/centroid.h>
+#include <cartocrow/core/polygon_helpers.h>
 
 #include "../necklace_interval.h"
 
